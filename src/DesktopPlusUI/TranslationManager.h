@@ -351,6 +351,7 @@ enum TRMGRStrID
     tstr_OvrlPropsPositionOriginConfigTheaterScreenLeave,
     tstr_OvrlPropsPositionOriginConfigSmoothing,
     tstr_OvrlPropsPositionOriginTheaterScreenTip,
+    tstr_OvrlPropsPositionOriginTest,
     tstr_OvrlPropsPositionDispMode,
     tstr_OvrlPropsPositionDispModeAlways,
     tstr_OvrlPropsPositionDispModeDashboard,

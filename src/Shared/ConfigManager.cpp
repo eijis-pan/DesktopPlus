@@ -35,6 +35,7 @@ static const std::pair<OverlayOrigin, const char*> g_OvrlOriginConfigFileStrings
     {ovrl_origin_right_hand,      "RightHand"}, 
     {ovrl_origin_aux,             "Aux"},
     {ovrl_origin_theater_screen,  "TheaterScreen"},
+    {ovrl_origin_test,            "TEST"},
     //Legacy config compatibility names (old enum IDs)
     {ovrl_origin_room,            "0"},
     {ovrl_origin_hmd_floor,       "1"}, 
@@ -44,6 +45,7 @@ static const std::pair<OverlayOrigin, const char*> g_OvrlOriginConfigFileStrings
     {ovrl_origin_left_hand,       "5"}, 
     {ovrl_origin_right_hand,      "6"}, 
     {ovrl_origin_aux,             "7"},
+    {ovrl_origin_test,            "8"},
 };
 
 
@@ -1105,6 +1107,11 @@ void ConfigManager::MigrateLegacyOverlayProfileFromConfig(Ini& config, bool appl
                 transform_str = config.ReadString(section.c_str(), "DetachedTransformAux");
                 break;
             }
+            case ovrl_origin_test:
+            {
+                transform_str = config.ReadString(section.c_str(), "DetachedTransformTest");
+                break;
+            }
         }
 
         //Only write transform when it was really present in the file, or else it defaults to identity instead of zero
@@ -1136,6 +1143,7 @@ void ConfigManager::MigrateLegacyOverlayProfileFromConfig(Ini& config, bool appl
     config.RemoveKey(section.c_str(), "DetachedTransformLeftHand");
     config.RemoveKey(section.c_str(), "DetachedTransformRightHand");
     config.RemoveKey(section.c_str(), "DetachedTransformAux");
+    config.RemoveKey(section.c_str(), "DetachedTransformTest");
 }
 
 std::string ConfigManager::MigrateLegacyActionOrderString(const std::string& order_str, LegacyActionIDtoActionUID& legacy_id_to_uid)

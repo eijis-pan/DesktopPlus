@@ -300,6 +300,7 @@ enum OverlayOrigin
     ovrl_origin_right_hand,
     ovrl_origin_aux,            //Tracker or whatever. No proper autodetection of additional devices yet, maybe in the future
     ovrl_origin_theater_screen,
+    ovrl_origin_test,
     ovrl_origin_dplus_tab,      //Desktop+ dashboard dummy overlay, more reliable than dashboard origin. Not used by user overlays
     ovrl_origin_MAX
 };
